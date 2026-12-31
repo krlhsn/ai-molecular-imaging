@@ -93,7 +93,7 @@ python -m research_extensions.deep_learning --model transformer --epochs 8
 
 Both models are trained from scratch on generated 96 × 96 synthetic images and evaluated on a separate generated synthetic test split. They are not pretrained or trained on clinical scans. CPU training may take some time; a supported CUDA device can be selected with `--device cuda`.
 
-See [docs/RESEARCH_EXTENSIONS.md](docs/RESEARCH_EXTENSIONS.md) for module details, parameters and scope limitations.
+See [research extensions guide](docs/RESEARCH_EXTENSIONS.md) for module details, parameters and scope limitations.
 
 ### Run the tests
 
@@ -205,7 +205,7 @@ ai-molecular-imaging/
 - The fixed 41%-of-maximum baseline is an illustrative heuristic, not a clinical segmentation recommendation.
 - Dice measures mask overlap, not clinical utility. The uptake-error calculation compares a predicted-region measurement with the clean reference-lesion mean and is conditional on the forest predicting at least one pixel.
 
-**Clinical validation has not been performed.** A real clinical evaluation would require a suitable patient cohort, documented acquisition protocols, an appropriate reference standard, ethics and data-governance approvals, a pre-specified analysis and independent external testing. A planning framework is provided in [docs/CLINICAL_EVALUATION_PLAN.md](docs/CLINICAL_EVALUATION_PLAN.md).
+**Clinical validation has not been performed.** A real clinical evaluation would require a suitable patient cohort, documented acquisition protocols, an appropriate reference standard, ethics and data-governance approvals, a pre-specified analysis and independent external testing. A planning framework is provided in [clinical evaluation plan](docs/CLINICAL_EVALUATION_PLAN.md).
 
 Do not use this software for patient care, diagnosis, treatment planning or any clinical decision. Do not commit patient data or other sensitive health information to this public repository.
 
