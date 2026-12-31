@@ -1,0 +1,3 @@
+# Install the core project dependencies and optional PyTorch extension.
+-r requirements.txt
+torch>=2.2
