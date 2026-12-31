@@ -122,13 +122,11 @@ The random forest receives six features per pixel: raw noisy intensity, Gaussian
 
 ### 4. Evaluate overlap and uptake error
 
-Dice overlap compares each predicted mask with the synthetic reference mask:
+Dice overlap compares each predicted mask with the synthetic reference mask. The score is calculated as:
 
-$$
-\mathrm{Dice}(A,B)=\frac{2\lvert A\cap B\rvert}{\lvert A\rvert+\lvert B\rvert}
-$$
+**Dice score = (2 × number of overlapping pixels) ÷ (number of pixels in the predicted mask + number of pixels in the reference mask).**
 
-Here, \(A\) is the predicted mask and \(B\) is the synthetic reference mask. The Dice score ranges from 0 (no overlap) to 1 (perfect overlap). When both masks are empty, the implementation returns `1.0` by convention.
+A score of 0 means there is no overlap; a score of 1 means the masks match perfectly. When both masks are empty, the implementation returns `1.0` by convention.
 
 The reported uptake error is the absolute relative difference between the mean noisy intensity inside the forest-predicted mask and the mean clean intensity inside the reference lesion mask. It is omitted for a test phantom when the forest predicts no positive pixels.
 
