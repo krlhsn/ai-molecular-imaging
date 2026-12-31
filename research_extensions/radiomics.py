@@ -23,26 +23,16 @@ def _glcm_features(image: np.ndarray, mask: np.ndarray, levels: int = 16) -> dic
         quantized = np.clip(quantized, 0, levels - 1)
 
     matrices = []
+    height, width = image.shape
     for dy, dx in ((0, 1), (1, 0), (1, 1), (1, -1)):
-        if dx >= 0:
-            a = quantized[max(0, -dy): image.shape[0] - max(0, dy),
-                          max(0, -dx): image.shape[1] - max(0, dx)]
-            b = quantized[max(0, dy): image.shape[0] - max(0, -dy),
-                          max(0, dx): image.shape[1] - max(0, -dx)]
-            ma = mask[max(0, -dy): image.shape[0] - max(0, dy),
-                      max(0, -dx): image.shape[1] - max(0, dx)]
-            mb = mask[max(0, dy): image.shape[0] - max(0, -dy),
-                      max(0, dx): image.shape[1] - max(0, -dx)]
-        else:
-            # For the down-right/up-left diagonal, shift the first view right.
-            a = quantized[max(0, -dy): image.shape[0] - max(0, dy),
-                          max(0, -dx): image.shape[1] - max(0, -dx)]
-            b = quantized[max(0, dy): image.shape[0] - max(0, -dy),
-                          max(0, dx): image.shape[1] - max(0, dx)]
-            ma = mask[max(0, -dy): image.shape[0] - max(0, dy),
-                      max(0, -dx): image.shape[1] - max(0, -dx)]
-            mb = mask[max(0, dy): image.shape[0] - max(0, -dy),
-                      max(0, dx): image.shape[1] - max(0, dx)]
+        y_a = slice(max(0, -dy), height - max(0, dy))
+        y_b = slice(max(0, dy), height - max(0, -dy))
+        x_a = slice(max(0, -dx), width - max(0, dx))
+        x_b = slice(max(0, dx), width - max(0, -dx))
+        a = quantized[y_a, x_a]
+        b = quantized[y_b, x_b]
+        ma = mask[y_a, x_a]
+        mb = mask[y_b, x_b]
         valid = ma & mb
         if not np.any(valid):
             continue
