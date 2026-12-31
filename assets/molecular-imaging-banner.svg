@@ -1,23 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
   <title id="title">AI in Molecular Imaging</title>
-  <desc id="desc">A stylised synthetic PET scan with lesion markers and computational nodes.</desc>
+  <desc id="desc">A midnight-blue scientific banner with a stylised PET scan, glowing uptake regions, molecular connections and a subtle imaging grid.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101a32"/><stop offset=".55" stop-color="#142d46"/><stop offset="1" stop-color="#0b3c43"/></linearGradient>
-    <radialGradient id="scan"><stop offset="0" stop-color="#f8d98a" stop-opacity=".95"/><stop offset=".22" stop-color="#f39a55" stop-opacity=".9"/><stop offset=".48" stop-color="#d65d68" stop-opacity=".68"/><stop offset="1" stop-color="#4aa2a0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1a2d"/>
+      <stop offset=".56" stop-color="#15364a"/>
+      <stop offset="1" stop-color="#0d3038"/>
+    </linearGradient>
+    <linearGradient id="scanRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8bd9d0" stop-opacity=".8"/>
+      <stop offset=".52" stop-color="#67a9b7" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#b6a4ef" stop-opacity=".62"/>
+    </linearGradient>
+    <radialGradient id="scanCore">
+      <stop offset="0" stop-color="#1e7491"/>
+      <stop offset=".58" stop-color="#15516c"/>
+      <stop offset="1" stop-color="#0b2942"/>
+    </radialGradient>
+    <radialGradient id="uptakeA">
+      <stop offset="0" stop-color="#fff4bd"/>
+      <stop offset=".18" stop-color="#ffd46d"/>
+      <stop offset=".42" stop-color="#f28b52" stop-opacity=".94"/>
+      <stop offset=".72" stop-color="#df5b72" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#df5b72" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="uptakeB">
+      <stop offset="0" stop-color="#fff3b5"/>
+      <stop offset=".28" stop-color="#f9b45d" stop-opacity=".95"/>
+      <stop offset=".7" stop-color="#e26d66" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#e26d66" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#70c9bd" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#70c9bd" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#d7ecf4" stroke-opacity=".045"/>
+    </pattern>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="scanClip"><ellipse cx="930" cy="207" rx="119" ry="143"/></clipPath>
   </defs>
-  <rect width="1600" height="520" rx="28" fill="url(#bg)"/>
-  <g transform="translate(1130 255)">
-    <circle r="152" fill="none" stroke="#81d3ca" stroke-opacity=".28" stroke-width="16"/>
-    <circle r="125" fill="url(#scan)"/>
-    <ellipse cx="-35" cy="10" rx="38" ry="66" fill="#e98968" opacity=".48"/>
-    <ellipse cx="36" cy="-6" rx="34" ry="58" fill="#f3b56d" opacity=".46"/>
-    <circle cx="42" cy="-58" r="16" fill="#fff0b8"/>
-    <circle cx="-38" cy="48" r="12" fill="#ffe7a2"/>
+
+  <rect width="1200" height="420" rx="28" fill="url(#bg)"/>
+  <rect width="1200" height="420" rx="28" fill="url(#grid)"/>
+  <circle cx="930" cy="207" r="238" fill="url(#halo)"/>
+  <path d="M0 350 C205 306 334 390 520 350 S875 303 1200 355" fill="none" stroke="#b5cfc4" stroke-opacity=".08" stroke-width="2"/>
+  <path d="M0 68 C210 107 352 41 550 78 S906 115 1200 62" fill="none" stroke="#b5cfc4" stroke-opacity=".07" stroke-width="2"/>
+
+  <g fill="none" stroke-linecap="round">
+    <circle cx="930" cy="207" r="177" stroke="#8bc5c0" stroke-opacity=".2" stroke-width="1.5"/>
+    <circle cx="930" cy="207" r="198" stroke="#d5b18d" stroke-opacity=".2" stroke-width="1.2" stroke-dasharray="2 10"/>
+    <ellipse cx="930" cy="207" rx="211" ry="78" transform="rotate(-28 930 207)" stroke="#7dcabd" stroke-opacity=".34" stroke-width="1.8"/>
+    <ellipse cx="930" cy="207" rx="210" ry="86" transform="rotate(31 930 207)" stroke="#b6a7e9" stroke-opacity=".24" stroke-width="1.6"/>
   </g>
-  <g fill="#eaf7f5" font-family="Arial, Helvetica, sans-serif">
-    <text x="115" y="125" font-size="22" font-weight="700" letter-spacing="5" fill="#82d6cb">SYNTHETIC RESEARCH DEMONSTRATION</text>
-    <text x="113" y="237" font-size="76" font-weight="700">AI in Molecular</text>
-    <text x="113" y="322" font-size="76" font-weight="700">Imaging</text>
-    <text x="115" y="382" font-size="25" fill="#b7d9dc">Low-dose noise · Lesion segmentation · Quantitative evaluation</text>
+
+  <g clip-path="url(#scanClip)">
+    <ellipse cx="930" cy="207" rx="119" ry="143" fill="url(#scanCore)"/>
+    <ellipse cx="930" cy="207" rx="103" ry="128" fill="none" stroke="#70bbca" stroke-opacity=".24" stroke-width="2"/>
+    <g fill="none" stroke="#8ad2d0" stroke-opacity=".16" stroke-width="1.2">
+      <path d="M812 143H1048M806 178H1054M806 207H1054M806 236H1054M812 271H1048"/>
+      <path d="M868 60V354M895 60V354M930 60V354M965 60V354M992 60V354"/>
+      <ellipse cx="930" cy="207" rx="87" ry="127"/>
+      <ellipse cx="930" cy="207" rx="46" ry="127"/>
+    </g>
+    <path d="M850 147 C864 118 892 112 910 132 C926 150 927 184 910 205 C897 221 870 218 853 197 C840 180 840 164 850 147Z" fill="#24849a" opacity=".72"/>
+    <path d="M950 124 C977 112 1002 132 1005 160 C1008 185 990 207 968 204 C946 201 934 181 935 158 C936 142 941 130 950 124Z" fill="#237e94" opacity=".7"/>
+    <path d="M874 219 C900 205 922 220 926 249 C929 275 911 300 890 296 C869 293 857 270 859 248 C860 235 865 225 874 219Z" fill="#1d7890" opacity=".66"/>
+    <ellipse cx="880" cy="171" rx="56" ry="65" fill="url(#uptakeA)"/>
+    <ellipse cx="988" cy="167" rx="33" ry="38" fill="url(#uptakeB)"/>
+    <ellipse cx="970" cy="266" rx="31" ry="34" fill="url(#uptakeB)"/>
+    <ellipse cx="880" cy="171" rx="9" ry="11" fill="#fff1b4" filter="url(#glow)"/>
+    <circle cx="988" cy="167" r="7" fill="#fff0ad" filter="url(#glow)"/>
+    <circle cx="970" cy="266" r="6" fill="#fff0ad" filter="url(#glow)"/>
+    <path d="M930 70V344M810 207H1050" stroke="#9de0d6" stroke-opacity=".12" stroke-dasharray="3 8"/>
+  </g>
+  <ellipse cx="930" cy="207" rx="119" ry="143" fill="none" stroke="#8dd9d2" stroke-opacity=".7" stroke-width="2.4"/>
+  <circle cx="930" cy="207" r="153" fill="none" stroke="url(#scanRing)" stroke-width="2.2"/>
+  <circle cx="930" cy="207" r="133" fill="none" stroke="#a6d9d6" stroke-opacity=".16" stroke-dasharray="3 8"/>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M704 104L752 70L790 89L818 124" stroke="#67c8c1" stroke-opacity=".52" stroke-width="1.7"/>
+    <path d="M699 304L753 337L797 314L824 280" stroke="#67c8c1" stroke-opacity=".42" stroke-width="1.7"/>
+    <path d="M1057 91L1102 61L1147 82L1170 122" stroke="#b5a7ed" stroke-opacity=".42" stroke-width="1.6"/>
+    <path d="M1059 319L1105 347L1150 323L1174 284" stroke="#b5a7ed" stroke-opacity=".35" stroke-width="1.6"/>
+  </g>
+  <g filter="url(#glow)">
+    <g fill="#8de2d6"><circle cx="704" cy="104" r="4"/><circle cx="752" cy="70" r="5"/><circle cx="790" cy="89" r="4"/><circle cx="818" cy="124" r="4"/><circle cx="699" cy="304" r="4"/><circle cx="753" cy="337" r="5"/><circle cx="797" cy="314" r="4"/></g>
+    <g fill="#d8bd91"><circle cx="1102" cy="61" r="4"/><circle cx="1147" cy="82" r="5"/><circle cx="1170" cy="122" r="4"/></g>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="78" y="76" fill="#9edbd2" font-size="15" font-weight="700" letter-spacing="4">MOLECULAR IMAGING RESEARCH</text>
+    <text x="74" y="157" fill="#f4f7fb" font-size="57" font-weight="700" letter-spacing="-1.4">AI in Molecular</text>
+    <text x="74" y="219" fill="#f4f7fb" font-size="57" font-weight="700" letter-spacing="-1.4">Imaging</text>
+    <rect x="80" y="239" width="475" height="4" rx="2" fill="#79cfc4"/>
+    <text x="81" y="278" fill="#d2e3e8" font-size="18" font-weight="500">Low-dose PET-like imaging, lesion segmentation</text>
+    <text x="81" y="303" fill="#d2e3e8" font-size="18" font-weight="500">and quantitative uptake analysis.</text>
+    <g transform="translate(80 337)">
+      <rect width="137" height="34" rx="17" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".24"/>
+      <text x="68.5" y="22" text-anchor="middle" fill="#edf7f5" font-size="11" font-weight="700" letter-spacing=".8">SYNTHETIC PET</text>
+      <rect x="149" width="165" height="34" rx="17" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".24"/>
+      <text x="231.5" y="22" text-anchor="middle" fill="#edf7f5" font-size="11" font-weight="700" letter-spacing=".8">MACHINE LEARNING</text>
+      <rect x="326" width="145" height="34" rx="17" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".24"/>
+      <text x="398.5" y="22" text-anchor="middle" fill="#edf7f5" font-size="11" font-weight="700" letter-spacing=".8">DOSE RESPONSE</text>
+    </g>
   </g>
 </svg>
