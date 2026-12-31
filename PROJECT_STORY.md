@@ -28,6 +28,13 @@ The broader fellowship report discusses topics that are not implemented here, in
 
 Future work could add visualisations of representative phantoms and error cases, compare additional baselines, test sensitivity to simulation assumptions, and explore explainability for the random-forest features. Any move toward real imaging data would require separate attention to dataset licensing, provenance, annotations, validation and domain expertise.
 
+
 ---
 
-**Kamrul Hassan**
+**Project:** [AI in Molecular Imaging on GitHub](https://github.com/krlhsn/ai-molecular-imaging)
+
+**Course context:** Stanford Radiology Molecular Imaging Mini Fellowship, Summer 2026
+
+**Author:** Kamrul Hassan
+
+**Responsible use:** This is an educational research demonstration using synthetic PET-like images, not a validated medical-imaging algorithm or clinical tool. It must not be used for diagnosis, treatment planning or patient-care decisions.
