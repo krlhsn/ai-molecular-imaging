@@ -7,7 +7,6 @@
 <p align="center">
   A synthetic PET-like experiment exploring low-dose image noise, lesion segmentation and quantitative uptake error.
 </p>
-
 ---
 
 ## Overview
