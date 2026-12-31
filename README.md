@@ -8,10 +8,6 @@
   A synthetic PET-like experiment exploring low-dose image noise, lesion segmentation and quantitative uptake error.
 </p>
 
-<p align="center">
-  <strong>Research and education only · Synthetic 2D data · Not for clinical use</strong>
-</p>
-
 ---
 
 ## Overview
