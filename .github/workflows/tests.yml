@@ -23,5 +23,21 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
       - name: Run tests
         run: python -m pytest -q
+      - name: Run research-extension demo
+        run: python -m research_extensions.demo_research_extensions
       - name: Check CLI help
         run: python molimage.py --help
+
+  deep-learning-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install optional PyTorch dependencies
+        run: python -m pip install -r requirements-advanced.txt pytest
+      - name: Test deep-learning models and training loop
+        run: python -m pytest -q tests/test_deep_learning.py
