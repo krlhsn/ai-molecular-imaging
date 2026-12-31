@@ -102,7 +102,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-The default test suite covers the core program and the NumPy/scikit-learn research extensions. The optional PyTorch models require the advanced dependency set and are not part of the core CI matrix.
+The core CI matrix runs the main unit tests and the NumPy/scikit-learn research-extension demo across Python 3.10–3.13. A separate CI job installs the optional PyTorch dependency and smoke-tests both segmentation architectures plus the U-Net training loop.
 
 ## Core experiment method
 
