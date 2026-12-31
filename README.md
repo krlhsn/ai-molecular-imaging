@@ -179,8 +179,15 @@ ai-molecular-imaging/
 │   ├── multimodal.py
 │   └── radiomics.py
 ├── tests/
+│   ├── test_deep_learning.py
 │   ├── test_molimage.py
 │   └── test_research_extensions.py
+├── .gitignore
+├── CITATION.cff
+├── LICENSE
+├── PROJECT_STORY.md
+├── PUBLISHING.md
+├── README.md
 ├── molimage.py
 ├── requirements-advanced.txt
 ├── requirements-dev.txt
