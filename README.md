@@ -12,13 +12,13 @@
 
 ## Overview
 
-This project is a small, reproducible Python demonstration developed from the research themes in my July 2026 report, *Artificial Intelligence Integration in Molecular Imaging: Transforming Diagnosis and Precision Medicine*, prepared for the Stanford Radiology Molecular Imaging Mini Fellowship.
+This project is a small, reproducible Python demonstration inspired by the research themes in my July 2026 report, *Artificial Intelligence Integration in Molecular Imaging: Transforming Diagnosis and Precision Medicine*, prepared for the Stanford Radiology Molecular Imaging Mini Fellowship.
 
 It narrows that broad research topic to one illustrative computational experiment: generate synthetic PET-like activity images, simulate dose-dependent Poisson counting noise, and compare two lesion-segmentation approaches. A conventional intensity-threshold baseline is compared with a random-forest pixel classifier trained on procedurally generated examples.
 
 The project is intended to make image-processing and machine-learning ideas concrete and inspectable. It does not implement a clinical PET reconstruction pipeline, deep learning, radiomics, multimodal patient modelling or precision-medicine decision support.
 
-See [PROJECT_STORY.md](PROJECT_STORY.md) for the motivation and design choices, and [docs/RESEARCH_CONTEXT.md](docs/RESEARCH_CONTEXT.md) for the boundary between the broader report and the code implemented here.
+Read the [project story](PROJECT_STORY.md) for the motivation and design choices. The [research context and scope note](docs/RESEARCH_CONTEXT.md) explains how this experiment relates to the broader report and which research themes are not implemented in this repository.
 
 ## What it does
 
@@ -75,11 +75,11 @@ Each 96 × 96 phantom contains an elliptical body region, one normal high-uptake
 
 ### 2. Simulate dose-dependent noise
 
-The acquisition step draws Poisson counts from the clean activity image. The expected count scale is `20 × dose`; sampled counts are divided by that scale to return an image on the original activity scale. A smaller relative dose therefore produces noisier measurements in this simplified model.
+The acquisition step draws Poisson counts from the clean activity image. The expected count scale is 20 times the relative dose value; sampled counts are divided by that scale to return an image on the original activity scale. A smaller relative dose therefore produces noisier measurements in this simplified model.
 
 ### 3. Compare segmentation approaches
 
-The threshold baseline applies Gaussian smoothing with sigma `1.2`, then labels pixels above `0.41 × image maximum`.
+The threshold baseline applies Gaussian smoothing with sigma `1.2`, then labels pixels above 0.41 times the maximum smoothed-image intensity.
 
 The random forest receives six features per pixel: raw noisy intensity, Gaussian-filtered versions at sigma `1`, `2` and `4`, a size-5 median-filtered intensity, and a Gaussian gradient-magnitude feature. It uses 40 trees and a maximum depth of 12. A separate model is trained for each dose setting.
 
@@ -87,11 +87,13 @@ The random forest receives six features per pixel: raw noisy intensity, Gaussian
 
 Dice overlap compares each predicted mask with the synthetic ground-truth lesion mask:
 
-[
-\mathrm{Dice}(A,B)=\frac{2|A\cap B|}{|A|+|B|}
-]
+$$
+\mathrm{Dice}(A,B)=\frac{2\lvert A\cap B\rvert}{\lvert A\rvert+\lvert B\rvert}
+$$
 
-When both masks are empty, the implementation returns `1.0` by convention. The reported uptake error is the absolute relative difference between the mean noisy intensity inside the forest-predicted mask and the mean clean intensity inside the ground-truth lesion mask. It is omitted for a test phantom when the forest predicts no positive pixels.
+Here, \(A\) is the predicted mask and \(B\) is the ground-truth lesion mask. The Dice score ranges from 0 (no overlap) to 1 (perfect overlap). When both masks are empty, the implementation returns `1.0` by convention.
+
+The reported uptake error is the absolute relative difference between the mean noisy intensity inside the forest-predicted mask and the mean clean intensity inside the ground-truth lesion mask. It is omitted for a test phantom when the forest predicts no positive pixels.
 
 ## Reproducibility and reported results
 
