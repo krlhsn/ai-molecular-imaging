@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="title desc">
+  <title id="title">AI in Molecular Imaging</title>
+  <desc id="desc">A stylised synthetic PET scan with lesion markers and computational nodes.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101a32"/><stop offset=".55" stop-color="#142d46"/><stop offset="1" stop-color="#0b3c43"/></linearGradient>
+    <radialGradient id="scan"><stop offset="0" stop-color="#f8d98a" stop-opacity=".95"/><stop offset=".22" stop-color="#f39a55" stop-opacity=".9"/><stop offset=".48" stop-color="#d65d68" stop-opacity=".68"/><stop offset="1" stop-color="#4aa2a0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="520" rx="28" fill="url(#bg)"/>
+  <g transform="translate(1130 255)">
+    <circle r="152" fill="none" stroke="#81d3ca" stroke-opacity=".28" stroke-width="16"/>
+    <circle r="125" fill="url(#scan)"/>
+    <ellipse cx="-35" cy="10" rx="38" ry="66" fill="#e98968" opacity=".48"/>
+    <ellipse cx="36" cy="-6" rx="34" ry="58" fill="#f3b56d" opacity=".46"/>
+    <circle cx="42" cy="-58" r="16" fill="#fff0b8"/>
+    <circle cx="-38" cy="48" r="12" fill="#ffe7a2"/>
+  </g>
+  <g fill="#eaf7f5" font-family="Arial, Helvetica, sans-serif">
+    <text x="115" y="125" font-size="22" font-weight="700" letter-spacing="5" fill="#82d6cb">SYNTHETIC RESEARCH DEMONSTRATION</text>
+    <text x="113" y="237" font-size="76" font-weight="700">AI in Molecular</text>
+    <text x="113" y="322" font-size="76" font-weight="700">Imaging</text>
+    <text x="115" y="382" font-size="25" fill="#b7d9dc">Low-dose noise · Lesion segmentation · Quantitative evaluation</text>
+    <text x="115" y="448" font-size="20" fill="#b7d9dc" letter-spacing="1.4">KAMRUL HASSAN / RESEARCH &amp; EDUCATION</text>
+  </g>
+</svg>
